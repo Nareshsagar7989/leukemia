@@ -27,3 +27,7 @@ htmlcov/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Dataset & notebook outputs
+dataset/
+notebooks/outputs/
