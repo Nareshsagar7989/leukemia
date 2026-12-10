@@ -11,8 +11,11 @@ from app.database import (
     get_database,
     ping_database,
 )
+from app.models.prediction import ensure_prediction_indexes
 from app.models.user import ensure_user_indexes
 from app.routes.auth import router as auth_router
+from app.routes.predict import router as predict_router
+from app.services.prediction_service import load_models
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
@@ -22,9 +25,16 @@ settings = get_settings()
 async def lifespan(app: FastAPI):
     """Manage MongoDB client startup and shutdown."""
     try:
+        load_models()
+        logger.info("ML models loaded successfully.")
+    except Exception as exc:
+        logger.warning("ML models could not be loaded at startup: %s", exc)
+
+    try:
         await connect_to_mongo()
         await ping_database()
         await ensure_user_indexes(get_database())
+        await ensure_prediction_indexes(get_database())
         logger.info("Connected to MongoDB database '%s'.", settings.DB_NAME)
     except (ValueError, PyMongoError) as exc:
         logger.warning("MongoDB connection not ready at startup: %s", exc)
@@ -42,6 +52,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(auth_router)
+app.include_router(predict_router)
 
 
 @app.get("/", tags=["Root"])
