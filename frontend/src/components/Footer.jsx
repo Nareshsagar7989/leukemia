@@ -1,4 +1,4 @@
-import { Microscope, Mail } from "lucide-react";
+import { Microscope } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -35,10 +35,6 @@ export default function Footer() {
           <a href="#detect" className="hover:text-orange-600">
             Detect Leukemia
           </a>
-          <span className="inline-flex items-center gap-1.5 text-slate-700">
-            <Mail className="h-3.5 w-3.5 text-orange-600" />
-            research@leukemia-ai.local
-          </span>
         </div>
       </div>
 

@@ -17,6 +17,11 @@ import {
   predictBatchImages,
   predictSingleImage,
 } from "../services/api";
+import {
+  ConfidenceLineChart,
+  DistributionPieChart,
+  PredictionBarChart,
+} from "./AnalyticsCharts";
 
 const ALLOWED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"];
 
@@ -135,10 +140,10 @@ export default function DetectSection({ user, onOpenAuth }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-cyan-400">
+            <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
               AI Screening
             </p>
-            <h2 className="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-1 font-display text-3xl font-bold text-slate-900 sm:text-4xl">
               Detect Leukemia
             </h2>
           </div>
@@ -152,8 +157,8 @@ export default function DetectSection({ user, onOpenAuth }) {
               }}
               className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
                 mode === "single"
-                  ? "bg-cyan-400 text-slate-950"
-                  : "border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-600"
+                  ? "bg-orange-500 text-white shadow-sm"
+                  : "border border-orange-200 bg-white text-slate-700 hover:border-orange-400"
               }`}
             >
               Single Image
@@ -166,8 +171,8 @@ export default function DetectSection({ user, onOpenAuth }) {
               }}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                 mode === "batch"
-                  ? "bg-cyan-400 text-slate-950"
-                  : "border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-600"
+                  ? "bg-orange-500 text-white shadow-sm"
+                  : "border border-orange-200 bg-white text-slate-700 hover:border-orange-400"
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
@@ -177,9 +182,9 @@ export default function DetectSection({ user, onOpenAuth }) {
               <button
                 type="button"
                 onClick={() => setShowHistory((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400/50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-orange-400"
               >
-                <History className="h-3.5 w-3.5 text-cyan-400" />
+                <History className="h-3.5 w-3.5 text-orange-600" />
                 History
               </button>
             )}
@@ -187,7 +192,7 @@ export default function DetectSection({ user, onOpenAuth }) {
         </div>
 
         {/* Upload Card */}
-        <div className="mt-8 rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+        <div className="mt-8 rounded-3xl border border-orange-200 bg-white/95 p-6 shadow-sm sm:p-8">
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -201,17 +206,17 @@ export default function DetectSection({ user, onOpenAuth }) {
             }}
             className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition ${
               dragActive
-                ? "border-cyan-400 bg-cyan-500/10"
-                : "border-slate-700 bg-slate-950/60 hover:border-slate-600"
+                ? "border-orange-500 bg-orange-50"
+                : "border-orange-300 bg-orange-50/50 hover:border-orange-400"
             }`}
           >
-            <UploadCloud className="h-12 w-12 text-cyan-400" />
-            <p className="mt-4 font-display text-lg font-semibold text-white">
+            <UploadCloud className="h-12 w-12 text-orange-500" />
+            <p className="mt-4 font-display text-lg font-semibold text-slate-900">
               {mode === "single"
                 ? "Drag & drop a blood smear image here"
                 : "Drag & drop multiple blood smear images here"}
             </p>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-500">
               Supported formats: JPG, JPEG, PNG, BMP, TIF, TIFF
             </p>
 
@@ -226,25 +231,25 @@ export default function DetectSection({ user, onOpenAuth }) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white transition hover:border-cyan-400"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-orange-300 bg-white px-5 py-2.5 text-xs font-semibold text-slate-800 transition hover:border-orange-500"
             >
-              <ImageIcon className="h-4 w-4 text-cyan-400" />
+              <ImageIcon className="h-4 w-4 text-orange-500" />
               Browse Files
             </button>
           </div>
 
           {/* Selected Preview */}
           {selectedFiles.length > 0 && (
-            <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+            <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50/60 p-4">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold text-slate-300">
+                <p className="text-xs font-semibold text-slate-700">
                   Selected {selectedFiles.length} file
                   {selectedFiles.length > 1 ? "s" : ""}
                 </p>
                 <button
                   type="button"
                   onClick={clearSelection}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-rose-400 hover:text-rose-300"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:text-rose-500"
                 >
                   <X className="h-3.5 w-3.5" />
                   Remove / Change
@@ -255,14 +260,14 @@ export default function DetectSection({ user, onOpenAuth }) {
                 {previewUrls.map((url, idx) => (
                   <div
                     key={url}
-                    className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900"
+                    className="overflow-hidden rounded-xl border border-orange-200 bg-white"
                   >
                     <img
                       src={url}
                       alt={selectedFiles[idx]?.name || "Preview"}
                       className="h-32 w-full object-cover"
                     />
-                    <p className="truncate px-2.5 py-1.5 text-[11px] text-slate-300">
+                    <p className="truncate px-2.5 py-1.5 text-[11px] text-slate-600">
                       {selectedFiles[idx]?.name}
                     </p>
                   </div>
@@ -274,7 +279,7 @@ export default function DetectSection({ user, onOpenAuth }) {
                   type="button"
                   disabled={loading}
                   onClick={handleAnalyze}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:brightness-105 disabled:opacity-60"
                 >
                   {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                   {loading
@@ -398,6 +403,10 @@ export default function DetectSection({ user, onOpenAuth }) {
                 )}
               </div>
             </div>
+
+            <div className="mt-6">
+              <PredictionBarChart result={singleResult} />
+            </div>
           </div>
         )}
 
@@ -471,6 +480,14 @@ export default function DetectSection({ user, onOpenAuth }) {
                   ))}
                 </tbody>
               </table>
+            </div>
+
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <DistributionPieChart
+                items={batchResult.results}
+                title="Batch Distribution (Pie Chart)"
+              />
+              <ConfidenceLineChart items={batchResult.results} />
             </div>
           </div>
         )}

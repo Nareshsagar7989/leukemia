@@ -4,7 +4,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import HowItWorks from "./components/HowItWorks";
 import DetectSection from "./components/DetectSection";
-import Disclaimer from "./components/Disclaimer";
+import { ModelMetricsSection } from "./components/AnalyticsCharts";
 import Footer from "./components/Footer";
 import AuthModal from "./components/AuthModal";
 import { fetchCurrentUser } from "./services/api";
@@ -38,7 +38,7 @@ export default function App() {
         <About />
         <HowItWorks />
         <DetectSection user={user} onOpenAuth={() => setAuthOpen(true)} />
-        <Disclaimer />
+        <ModelMetricsSection />
       </main>
       <Footer />
       <AuthModal
