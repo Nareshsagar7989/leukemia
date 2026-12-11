@@ -48,7 +48,7 @@ export default function HowItWorks() {
           {STEPS.map(({ step, icon: Icon, title, description }) => (
             <div
               key={step}
-              className="relative rounded-2xl border border-orange-200/80 bg-white/90 p-7 shadow-sm"
+              className="relative rounded-2xl border border-orange-200/80 bg-white/90 p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
               <span className="font-display text-3xl font-extrabold text-orange-200">
                 {step}

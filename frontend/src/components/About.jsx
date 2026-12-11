@@ -56,7 +56,7 @@ export default function About() {
           {ABOUT_CARDS.map(({ icon: Icon, title, description }) => (
             <div
               key={title}
-              className="rounded-2xl border border-orange-200/80 bg-white/90 p-6 shadow-sm transition hover:border-orange-400"
+              className="rounded-2xl border border-orange-200/80 bg-white/90 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-400 hover:shadow-md"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
                 <Icon className="h-5 w-5" />
