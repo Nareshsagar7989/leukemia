@@ -29,19 +29,21 @@ export function PredictionBarChart({ result }) {
       <h4 className="font-display text-sm font-bold text-slate-900">
         Confidence Breakdown (Bar Graph)
       </h4>
-      <div className="mt-4 space-y-3">
+      <div className="mt-4 flex h-40 items-end justify-around gap-3 border-b border-orange-200 pb-2">
         {bars.map((b) => (
-          <div key={b.label}>
-            <div className="mb-1 flex justify-between text-xs font-medium text-slate-700">
-              <span>{b.label}</span>
-              <span>{b.value.toFixed(2)}%</span>
-            </div>
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-orange-100">
+          <div key={b.label} className="flex h-full flex-1 flex-col items-center justify-end">
+            <span className="mb-1 text-[11px] font-semibold text-slate-700">
+              {b.value.toFixed(1)}%
+            </span>
+            <div className="flex h-28 w-10 items-end overflow-hidden rounded-t-lg bg-orange-100">
               <div
-                className={`h-full rounded-full ${b.color}`}
-                style={{ width: `${Math.max(2, b.value)}%` }}
+                className={`w-full rounded-t-lg transition-all duration-700 ${b.color}`}
+                style={{ height: `${Math.max(4, b.value)}%` }}
               />
             </div>
+            <span className="mt-1.5 text-center text-[11px] font-medium text-slate-600">
+              {b.label}
+            </span>
           </div>
         ))}
       </div>
@@ -183,29 +185,31 @@ export function ModelMetricsSection() {
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {/* Bar Graph */}
+          {/* Vertical Bar Graph */}
           <div className="rounded-3xl border border-orange-200 bg-white/95 p-6 shadow-sm">
             <h3 className="font-display text-base font-bold text-slate-900">
               Model Accuracy (Bar Graph)
             </h3>
-            <div className="mt-4 space-y-3">
+            <div className="mt-4 flex h-36 items-end justify-around gap-2 border-b border-orange-200 pb-2">
               {[
-                { label: "Stage 1 Accuracy", val: 96.4, color: "bg-orange-500" },
-                { label: "Stage 1 ROC-AUC", val: 98.65, color: "bg-amber-500" },
-                { label: "Stage 2 Accuracy", val: 99.15, color: "bg-emerald-500" },
-                { label: "Stage 2 ROC-AUC", val: 99.98, color: "bg-sky-500" },
+                { label: "S1 Acc", val: 96.4, color: "bg-orange-500" },
+                { label: "S1 AUC", val: 98.65, color: "bg-amber-500" },
+                { label: "S2 Acc", val: 99.15, color: "bg-emerald-500" },
+                { label: "S2 AUC", val: 99.98, color: "bg-sky-500" },
               ].map((m) => (
-                <div key={m.label}>
-                  <div className="mb-1 flex justify-between text-xs font-medium text-slate-700">
-                    <span>{m.label}</span>
-                    <span>{m.val}%</span>
-                  </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-orange-100">
+                <div key={m.label} className="flex h-full flex-1 flex-col items-center justify-end">
+                  <span className="mb-1 text-[10px] font-semibold text-slate-700">
+                    {m.val}%
+                  </span>
+                  <div className="flex h-24 w-8 items-end overflow-hidden rounded-t-md bg-orange-100">
                     <div
-                      className={`h-full rounded-full ${m.color}`}
-                      style={{ width: `${m.val}%` }}
+                      className={`w-full rounded-t-md ${m.color}`}
+                      style={{ height: `${m.val}%` }}
                     />
                   </div>
+                  <span className="mt-1.5 text-[10px] font-medium text-slate-600">
+                    {m.label}
+                  </span>
                 </div>
               ))}
             </div>
